@@ -22,35 +22,168 @@ const signUpBtn = document.getElementById('signUpBtn');
 
 const stdData = {};
 
-// Mobile Navigation
+// Enhanced Page Loading Animation
+document.addEventListener('DOMContentLoaded', () => {
+    // Animate feature cards on scroll
+    const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+
+    // Observe feature cards
+    document.querySelectorAll('.feature-card').forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(30px)';
+        card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(card);
+    });
+
+    // Enhanced countdown animation
+    animateCountdown();
+});
+
+// Enhanced Mobile Navigation with animations
 menuToggle.addEventListener('click', () => {
     mobileNav.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    
+    // Animate mobile nav items
+    const navItems = mobileNav.querySelectorAll('a');
+    navItems.forEach((item, index) => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateX(-20px)';
+        setTimeout(() => {
+            item.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+            item.style.opacity = '1';
+            item.style.transform = 'translateX(0)';
+        }, index * 100);
+    });
 });
 
 closeNav.addEventListener('click', () => {
     mobileNav.classList.remove('open');
+    document.body.style.overflow = 'auto';
 });
 
-// Register Modal
+// Enhanced Modal Animations
+function showModal(modal) {
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    
+    // Animate modal entrance
+    const modalContent = modal.querySelector('.modal');
+    modalContent.style.transform = 'translateY(-50px) scale(0.9)';
+    modalContent.style.opacity = '0';
+    
+    setTimeout(() => {
+        modalContent.style.transition = 'transform 0.3s ease, opacity 0.3s ease';
+        modalContent.style.transform = 'translateY(0) scale(1)';
+        modalContent.style.opacity = '1';
+    }, 10);
+}
+
+function hideModal(modal) {
+    const modalContent = modal.querySelector('.modal');
+    modalContent.style.transform = 'translateY(-50px) scale(0.9)';
+    modalContent.style.opacity = '0';
+    
+    setTimeout(() => {
+        modal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }, 300);
+}
+
+// Register Modal with enhanced animation
 registerBtn.forEach(btn => {
-    btn.addEventListener('click', () => {
-        registerModal.classList.add('active');
+    btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        showModal(registerModal);
     });
 });
 
-// Login Modal
+// Login Modal with enhanced animation
 loginBtn.forEach(btn => {
-    btn.addEventListener('click', () => {
-        loginModal.classList.add('active');
+    btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        showModal(loginModal);
     });
 });
 
-// Close Modals - Only with close button
+// Close Modals with animation
 closeModal.forEach(btn => {
     btn.addEventListener('click', () => {
-        registerModal.classList.remove('active');
-        loginModal.classList.remove('active');
-        successModal.classList.remove('active');
+        hideModal(registerModal);
+        hideModal(loginModal);
+        hideModal(successModal);
+    });
+});
+
+// Enhanced Countdown Animation
+function animateCountdown() {
+    const countdownItems = document.querySelectorAll('.countdown-item');
+    
+    countdownItems.forEach((item, index) => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateY(20px)';
+        
+        setTimeout(() => {
+            item.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            item.style.opacity = '1';
+            item.style.transform = 'translateY(0)';
+        }, index * 200);
+    });
+    
+    // Animate countdown numbers
+    const numbers = document.querySelectorAll('.countdown-number');
+    numbers.forEach(number => {
+        const value = parseInt(number.textContent);
+        animateNumber(number, 0, value, 2000);
+    });
+}
+
+function animateNumber(element, start, end, duration) {
+    let startTimestamp = null;
+    const step = (timestamp) => {
+        if (!startTimestamp) startTimestamp = timestamp;
+        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+        element.textContent = Math.floor(progress * (end - start) + start);
+        if (progress < 1) {
+            window.requestAnimationFrame(step);
+        }
+    };
+    window.requestAnimationFrame(step);
+}
+
+// Enhanced Button Hover Effects
+document.addEventListener('DOMContentLoaded', () => {
+    const buttons = document.querySelectorAll('.cta-button, .btn');
+    
+    buttons.forEach(button => {
+        button.addEventListener('mouseenter', () => {
+            button.style.transform = 'translateY(-2px) scale(1.02)';
+        });
+        
+        button.addEventListener('mouseleave', () => {
+            button.style.transform = 'translateY(0) scale(1)';
+        });
+        
+        button.addEventListener('mousedown', () => {
+            button.style.transform = 'translateY(1px) scale(0.98)';
+        });
+        
+        button.addEventListener('mouseup', () => {
+            button.style.transform = 'translateY(-2px) scale(1.02)';
+        });
     });
 });
 
